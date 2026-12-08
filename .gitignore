@@ -1,0 +1,11 @@
+
+# Compiled executables
+a.out
+hello
+
+# Object files
+*.o
+
+# Debug files
+*.exe
+
