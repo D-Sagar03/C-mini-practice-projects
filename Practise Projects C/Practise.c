@@ -1,46 +1,39 @@
 #include <stdio.h>
+#include <stdbool.h>
 
 int main(){
 
-    int day = 0;
+    int guessCount = 0;
+    int high = 100;
+    int low = 0;
+    char guess = ' ';
+    bool isCorrect = false;
 
-    printf("Enter the day of the week(1-7): ");
-    if(scanf("%d", &day) != 1 || day <= 0){
-        printf("Please enter the correct day!");
-        return 1;
-    }
+    printf("****Welcome to a number guessing game!**** \n");
+    printf("Pick a number between 1 - 100 and keep it in your mind and let the computer guess it!\n");
+    printf("Rules: \n");
+    printf("h = number is up higher, l = number is lower, c = correct!\n");
 
-    switch(day){
-        case 1: 
-        printf("Today is Sunday!\n");
-        break;
+   
+    while(!isCorrect){
+        int number = (high + low)/2;
         
-        case 2:
-        printf("Today is Monday!\n");
-        break;
 
-        case 3: 
-        printf("Today is Tuesday!\n");
-        break;
-
-        case 4:
-        printf("Today is Wednesday!\n");
-        break;
-
-        case 5:
-        printf("Today is Thursday!\n");
-        break;
-
-        case 6:
-        printf("Today is Friday!\n");
-        break;
-
-        case 7:
-        printf("Today is Saturday!\n");
-        break;
-
-        default: {
-            printf("Please enter the correct day!\n");
+         printf("Is the number %d? (h/l/c) \n", number); 
+         scanf(" %c", &guess);
+         
+        if(guess == 'h'){
+            low = number + 1;
+            guessCount++;
+        }
+        else if(guess == 'l'){
+            high = number - 1;
+            guessCount++;
+        }
+        else{
+            printf("Thats the correct number! \n");
+            printf("Total guesses: %d\n", guessCount);
+            isCorrect = true;
         }
     }
 
