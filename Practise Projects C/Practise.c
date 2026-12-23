@@ -1,21 +1,22 @@
 #include <stdio.h>
+#include <string.h>
 
 int main(){
 
-    int numbers[][2] = {{1,2}, {3,4}};
+    char names[3][20] = {0};
 
-    for(int i = 0; i < 2; i++){
-        for(int j = 0; j < 2; j++){
-            printf(" %d", numbers[i][j]);
-        }
-        printf("\n");
+    printf("Enter your name: ");
+    
+
+    for(int i = 0; i < 3; i++){
+    fgets(names[i], sizeof(names[i]), stdin);
+    names[i][strcspn(names[i], "\n")] = '\0';
     }
 
-    // printf("%d", numbers[0][0]);
-    // printf(" %d\n", numbers[0][1]);
+    for(int i = 0; i < 3; i++){
+        printf("%s ", names[i]);
+    }
 
-    // printf("%d", numbers[1][0]);
-    // printf(" %d\n", numbers[1][1]);
 
 
     return 0;
