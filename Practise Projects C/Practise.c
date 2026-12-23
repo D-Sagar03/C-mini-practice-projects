@@ -1,41 +1,21 @@
 #include <stdio.h>
-#include <stdbool.h>
 
 int main(){
 
-    int guessCount = 0;
-    int high = 100;
-    int low = 0;
-    char guess = ' ';
-    bool isCorrect = false;
+    int numbers[][2] = {{1,2}, {3,4}};
 
-    printf("****Welcome to a number guessing game!**** \n");
-    printf("Pick a number between 1 - 100 and keep it in your mind and let the computer guess it!\n");
-    printf("Rules: \n");
-    printf("h = number is up higher, l = number is lower, c = correct!\n");
-
-   
-    while(!isCorrect){
-        int number = (high + low)/2;
-        
-
-         printf("Is the number %d? (h/l/c) \n", number); 
-         scanf(" %c", &guess);
-         
-        if(guess == 'h'){
-            low = number + 1;
-            guessCount++;
+    for(int i = 0; i < 2; i++){
+        for(int j = 0; j < 2; j++){
+            printf(" %d", numbers[i][j]);
         }
-        else if(guess == 'l'){
-            high = number - 1;
-            guessCount++;
-        }
-        else{
-            printf("Thats the correct number! \n");
-            printf("Total guesses: %d\n", guessCount);
-            isCorrect = true;
-        }
+        printf("\n");
     }
+
+    // printf("%d", numbers[0][0]);
+    // printf(" %d\n", numbers[0][1]);
+
+    // printf("%d", numbers[1][0]);
+    // printf(" %d\n", numbers[1][1]);
 
 
     return 0;
