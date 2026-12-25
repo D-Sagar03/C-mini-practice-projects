@@ -1,11 +1,11 @@
 #include<stdio.h>
 
-typedef int number;
+typedef char *String;
 
 int main(){
 
-    number num = 5;
-    printf("%d", num);
+    String name = "Hari";
+    printf("%s", name);
 
     return 0;
 }
