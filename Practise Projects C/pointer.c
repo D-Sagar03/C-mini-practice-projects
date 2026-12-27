@@ -1,21 +1,22 @@
 #include <stdio.h>
-void addAge(int *age);
 
-int main(){
+int swap(int *pX, int *pY);
 
-    int age = 21;
-    int *pAge = &age;
+int main() {
+    
+    int x = 4;
+    int *pX = &x;
+    int y = 9;
+    int *pY = &y;
 
-    printf("%p\n", &age);
-    printf("%p\n", pAge);
+    swap(pX, pY);
 
-    addAge(pAge);
-
-    printf("%d\n", age);
-
+    printf("x = %d, y = %d\n", *pX, *pY);
     return 0;
 }
 
-void addAge(int *age){
-    (*age)++;
+int swap(int *pX, int *pY){
+    int temp = *pX;
+    *pX = *pY;
+    *pY = temp;
 }
