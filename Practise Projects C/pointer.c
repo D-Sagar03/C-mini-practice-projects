@@ -1,22 +1,62 @@
 #include <stdio.h>
 
-int swap(int *pX, int *pY);
+
+// declare minMax here
+void minMax(int a, int b, int c, int *pMin, int *pMax);
 
 int main() {
+    int a = 7;
     
-    int x = 4;
-    int *pX = &x;
-    int y = 9;
-    int *pY = &y;
+    int b = 2;
+    
+    int c = 11;
+    
+    int min = 0;
+    int *pMin = &min;
 
-    swap(pX, pY);
+    int max = 0;
+    int *pMax = &max;
 
-    printf("x = %d, y = %d\n", *pX, *pY);
+    // call minMax here
+    minMax(a, b, c, pMin, pMax);
+
+    printf("min = %d, max = %d\n", min, max);   // min = 2, max = 11
     return 0;
 }
 
-int swap(int *pX, int *pY){
-    int temp = *pX;
-    *pX = *pY;
-    *pY = temp;
+// define minMax here
+void minMax(int a, int b, int c, int *pMin, int *pMax){
+    if(a < b && a < c){
+        *pMin = a;
+
+        if(c > b){
+            *pMax = c;
+        }
+        else{
+            *pMax = b;  
+        }
+    }
+    else if(b < a && b < c){
+        *pMin = b;
+
+        if(a > c){
+            *pMax = a;
+        }
+        else{
+            *pMax = c;
+
+        }
+    }
+    else{
+        *pMin = c;
+
+        if(a > b){
+            *pMax = a;
+        }
+        else{
+            *pMax = b;
+        }
+    }
 }
+
+
