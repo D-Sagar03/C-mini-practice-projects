@@ -32,6 +32,7 @@ int main(){
 
         case Invalid :
         printf("Thats invalid!\n");
+        break;
 
         default :
         printf("Error! Please try again! \n");
