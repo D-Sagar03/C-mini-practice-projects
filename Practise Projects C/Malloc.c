@@ -1,32 +1,32 @@
 #include <stdio.h>
-#include<stdlib.h>
+#include <stdlib.h>
 
 int main(){
 
-    int number = 0;
+    int size = 0;
+    printf("Enter the number of elements you want: ");
+    scanf("%d", &size);
 
-    printf("Enter the amount of grades: ");
-    scanf("%d", &number);
+    int *pNumber = malloc(size * sizeof *pNumber);
 
-
-    char *grades = malloc(number * sizeof(char));
-
-    if(grades == NULL){
+    if(pNumber == NULL){
         printf("Memory allocation failed!\n");
         return 1;
     }
 
-    for(int i = 0; i < number; i++){
-        printf("Enter the grades #%d: ", i+1);
-        scanf(" %c", &grades[i]);
+    for(int i = 0; i < size; i++){
+        printf("Enter the numbers #%d: ", i + 1);
+        scanf(" %d", &pNumber[i]);
     }
 
-    printf("The grades are:");
-    for(int i = 0; i < number; i++){
-        printf(" %c", grades[i]);
-    }
-    free(grades);
-    grades = NULL;
+    printf("Numbers:");
+    for(int i = 0; i < size; i++){
+        printf(" %d", pNumber[i]);
 
-    return 0;
+    }
+
+
+    free(pNumber);
+    pNumber = NULL;
+
 }
