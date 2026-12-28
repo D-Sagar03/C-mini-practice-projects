@@ -1,21 +1,22 @@
 #include <stdio.h>
-void addAge(int *age);
 
 int main(){
 
-    int age = 21;
-    int *pAge = &age;
+    FILE *pFile = fopen("FileName.txt", "w");
 
-    printf("%p\n", &age);
-    printf("%p\n", pAge);
+    char text[50] = {"Booty Booty everywhere!"};
 
-    addAge(pAge);
+    if(pFile == NULL){
+        printf("Error! Please try again!");
+        return 1;
+    }
 
-    printf("%d\n", age);
+    fprintf(pFile, "%s", text);
+
+    printf("The file has successfully been updated!");
+
+
+    fclose(pFile);
 
     return 0;
-}
-
-void addAge(int *age){
-    (*age)++;
 }
